@@ -7,7 +7,7 @@
 #include "MainWindow.h"
 
 // Data flow: CameraWorker (worker thread) -> frameReady -> toQImage() -> MainWindow (UI thread)
-// TODO(louis): call inspect() before toQImage(); connect setFps, setCounts and thresholdChanged.
+// TODO(louis): call inspect() before toQImage(); connect setCounts and thresholdChanged.
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
     qRegisterMetaType<cv::Mat>("cv::Mat");
@@ -24,6 +24,7 @@ int main(int argc, char *argv[]) {
     QObject::connect(&thread, &QThread::started, &worker, &CameraWorker::start);
     QObject::connect(&worker, &CameraWorker::frameReady, &w,
                      [&w](const cv::Mat &bgr) { w.setFrame(toQImage(bgr)); });
+    QObject::connect(&worker, &CameraWorker::frameReady, &w, &MainWindow::updateFps);
     QObject::connect(&worker, &CameraWorker::error, &w,
                      [](const QString &msg) { qWarning() << msg; });
 

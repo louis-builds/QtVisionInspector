@@ -1,4 +1,5 @@
 #pragma once
+#include <QElapsedTimer>
 #include <QImage>
 #include <QMainWindow>
 #include <opencv2/core.hpp>
@@ -15,6 +16,7 @@ public:
 public slots:
     void setFrame(const QImage &img);
     void setFps(double fps);
+    void updateFps();  // call once per displayed frame
     void setCounts(int pass, int fail);  // totals so far
 
 signals:
@@ -23,4 +25,6 @@ signals:
 private:
     QLabel *video_, *fps_, *counts_, *thresholdLabel_;
     QSlider *threshold_;
+    QElapsedTimer fpsClock_;
+    int frames_ = 0;
 };

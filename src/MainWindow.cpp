@@ -37,6 +37,19 @@ void MainWindow::setFrame(const QImage &img) {
     video_->setPixmap(QPixmap::fromImage(img).scaled(video_->size(), Qt::KeepAspectRatio, Qt::FastTransformation));
 }
 void MainWindow::setFps(double fps) { fps_->setText(QString("FPS: %1").arg(fps, 0, 'f', 1)); }
+
+void MainWindow::updateFps() {
+    if (!fpsClock_.isValid()) {
+        fpsClock_.start();
+        return;
+    }
+    ++frames_;
+    if (fpsClock_.elapsed() >= 1000) {
+        setFps(frames_ * 1000.0 / fpsClock_.restart());
+        frames_ = 0;
+    }
+}
+
 void MainWindow::setCounts(int pass, int fail) {
     counts_->setText(QString("Pass: %1   Fail: %2").arg(pass).arg(fail));
 }
