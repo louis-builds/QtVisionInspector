@@ -1,0 +1,25 @@
+#pragma once
+#include <QImage>
+#include <QMainWindow>
+
+class QLabel;
+class QSlider;
+
+// Layout only. The data flow (camera -> inspector -> these slots) is wired by Louis in main.cpp.
+class MainWindow : public QMainWindow {
+    Q_OBJECT
+public:
+    explicit MainWindow(QWidget *parent = nullptr);
+
+public slots:
+    void setFrame(const QImage &img);
+    void setFps(double fps);
+    void setCounts(int pass, int fail);  // totals so far
+
+signals:
+    void thresholdChanged(int value);  // 0-255
+
+private:
+    QLabel *video_, *fps_, *counts_, *thresholdLabel_;
+    QSlider *threshold_;
+};

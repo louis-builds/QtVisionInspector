@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y qt6-base-dev cmake ninja-build libgl1-mesa-dev
+      - run: sudo apt-get update && sudo apt-get install -y qt6-base-dev libopencv-dev cmake ninja-build libgl1-mesa-dev
       - run: cmake -S . -B build -G Ninja
       - run: cmake --build build
       - run: ctest --test-dir build --output-on-failure

@@ -1,12 +1,14 @@
 #include <QApplication>
-#include <QLabel>
 
-// TODO(louis): replace the placeholder label with a MainWindow that owns a
-// QThread + FrameSource and shows each frameReady() image (QLabel/QPixmap).
+#include "MainWindow.h"
+
+// TODO(louis): own the data flow here:
+//   qRegisterMetaType<cv::Mat>("cv::Mat");
+//   CameraWorker -> (QThread) -> frameReady -> inspect() -> toQImage() -> MainWindow::setFrame/setFps/setCounts
+//   MainWindow::thresholdChanged -> InspectParams.threshold
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
-    QLabel w("Camera viewer (scaffold)");
-    w.resize(640, 480);
+    MainWindow w;
     w.show();
     return app.exec();
 }
