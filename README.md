@@ -47,6 +47,3 @@ On Ubuntu 24.04:
 
 `make_scan` generates the simulated scan (about 60 MB). The viewer plays it by default; pass a path to play another file.
 
-## Use of AI
-
-I built this project with Claude Code, which wrote much of the implementation. I set the goals and direction, and made the design decisions with its help.
