@@ -1,29 +1,25 @@
 #pragma once
-#include <QElapsedTimer>
-#include <QImage>
 #include <QMainWindow>
 
+class InspectionController;
 class QLabel;
+class QPushButton;
 class QSlider;
 
-// UI only: no OpenCV and no processing here. Signals and slots are connected in main.cpp.
+// Shows the controller's state and forwards operator input; no logic of its own.
 class MainWindow : public QMainWindow {
     Q_OBJECT
 public:
-    explicit MainWindow(QWidget *parent = nullptr);
-
-public slots:
-    void setFrame(const QImage &img);
-    void setFps(double fps);
-    void updateFps();  // call once per displayed frame
-    void setCounts(int pass, int fail);  // fruit in the current frame
-
-signals:
-    void thresholdChanged(int value);  // 0-255
+    explicit MainWindow(InspectionController &controller, QWidget *parent = nullptr);
 
 private:
-    QLabel *video_, *fps_, *counts_, *thresholdLabel_;
-    QSlider *threshold_;
-    QElapsedTimer fpsClock_;
-    int frames_ = 0;
+    void showFrame(const QImage &image);
+    void showState();
+    void showCounts();
+    void showSensitivity();
+
+    InspectionController &controller_;
+    QLabel *video_, *status_, *fps_, *error_, *pass_, *fail_, *sensitivityValue_;
+    QPushButton *startStop_, *saveDefault_, *reset_;
+    QSlider *sensitivity_;
 };

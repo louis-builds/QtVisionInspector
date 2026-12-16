@@ -19,6 +19,8 @@ public slots:
     void stop();
 
 signals:
+    void started();
+    void stopped();
     void frameReady(const cv::Mat &bgr);
     void error(const QString &msg);
 

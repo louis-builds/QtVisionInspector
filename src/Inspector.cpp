@@ -5,6 +5,8 @@
 
 #include <opencv2/imgproc.hpp>
 
+int thresholdFromSensitivity(int percent) { return 150 + percent * 80 / 100; }
+
 InspectResult inspect(const cv::Mat &bgr, const InspectParams &params) {
     InspectResult r;
 

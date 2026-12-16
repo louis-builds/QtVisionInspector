@@ -2,31 +2,32 @@
 title QtVisionInspector - System Overview
 
 top to bottom direction
-skinparam componentStyle rectangle
 skinparam shadowing false
 skinparam defaultTextAlignment center
+skinparam nodesep 50
+skinparam ranksep 60
+skinparam ArrowColor #333333
+skinparam RectangleBorderColor #555555
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #F5F5F5
 
 rectangle "**Scan Source**\nsimulated today, real scanner later" as source #F5F5F5
 
-rectangle "**Acquisition**\nreads frames in the background" as acquisition #E3EEFB
+rectangle "**Inspection**\nfind fruit, detect browning, pass / fail" as inspection #E6F4E1
+rectangle "**Acquisition**\nreads frames on a background thread" as acquisition #E3EEFB
+rectangle "**Settings**\nsensitivity, kept after a restart" as settings #F5F5F5
 
-rectangle "**Inspection**" as inspection #E6F4E1 {
-  rectangle "Find fruit" as find
-  rectangle "Detect browning" as detect
-  rectangle "Pass / Fail" as judge
-  find -right-> detect
-  detect -right-> judge
-}
+rectangle "**Controller**\nholds the state, coordinates everything" as controller #EFE6FA
 
-rectangle "**Operator UI**\nlive view, counts, threshold" as ui #FFF3DC
+rectangle "**Operator UI**\nlive view, pass / fail, start / stop, sensitivity" as ui #FFF3DC
 
 actor Operator as operator
 
 source --> acquisition : two-wavelength scan
-acquisition --> inspection : frames
-inspection --> ui : marked image + result
-ui --> operator : shows
-operator --> ui : adjusts threshold
-ui --> inspection : new threshold
+inspection <--> controller : frame in,\nresult out
+acquisition --> controller : frames
+settings <--> controller : load / save
+controller <--> ui : results down,\ncommands up
+ui <--> operator : views and operates
 
 @enduml

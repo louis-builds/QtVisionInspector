@@ -9,6 +9,10 @@ struct InspectParams {
     double maxDefect = 0.03;  // fail if browning covers more than this fraction of the fruit
 };
 
+// Maps the operator's sensitivity (0-100 %) to InspectParams::threshold. 50 % is the default threshold.
+// The range covers the useful ratios: browning is near 140, healthy fruit near 230.
+int thresholdFromSensitivity(int percent);
+
 struct InspectResult {
     cv::Mat annotated;  // BGR copy of the input with boxes drawn (green = pass, red = fail)
     int pass = 0;       // fruit in this frame, not a running total
