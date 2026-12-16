@@ -1,6 +1,7 @@
 #pragma once
 #include <QImage>
 #include <QMainWindow>
+#include <opencv2/core.hpp>
 
 class QLabel;
 class QSlider;

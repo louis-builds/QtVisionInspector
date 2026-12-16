@@ -1,2 +1,4 @@
 build/
 Claude.md
+samples/
+.cache/

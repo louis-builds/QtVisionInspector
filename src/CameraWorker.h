@@ -1,18 +1,30 @@
 #pragma once
 #include <QObject>
+#include <QString>
 #include <opencv2/core.hpp>
+#include <opencv2/videoio.hpp>
 
-// Grabs frames from a camera. Lives in a worker QThread (moveToThread), the UI thread only receives frames.
-// TODO(louis): in start() open cv::VideoCapture(0) and grab frames in a loop/QTimer; emit frameReady().
-// Hint: cv::Mat crosses threads in a queued signal, so it needs qRegisterMetaType<cv::Mat>("cv::Mat")
-// (call it once in main) and the Mat must not be reused by the grabber while the UI still holds it.
+class QTimer;
+
+// Reads a video source in a worker thread. Call start()/stop() only through signals or
+// invokeMethod, never directly from another thread.
+// To support a live camera, change only how start() opens cap_.
 class CameraWorker : public QObject {
     Q_OBJECT
+public:
+    explicit CameraWorker(const QString &path);
+
 public slots:
     void start();
     void stop();
 
 signals:
     void frameReady(const cv::Mat &bgr);
-    void error(const QString &msg);  // e.g. camera could not be opened
+    void error(const QString &msg);
+
+private:
+    QString path_;
+    cv::VideoCapture cap_;
+    QTimer *timer_ = nullptr;
+    void grab();
 };

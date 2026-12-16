@@ -21,6 +21,7 @@ target_include_directories(core PUBLIC ${OpenCV_INCLUDE_DIRS})
 
 add_executable(viewer src/main.cpp src/MainWindow.h src/MainWindow.cpp)
 target_link_libraries(viewer PRIVATE core Qt6::Widgets)
+target_compile_definitions(viewer PRIVATE SAMPLES_DIR="${CMAKE_SOURCE_DIR}/samples")
 
 add_executable(test_framesource tests/test_framesource.cpp)
 target_link_libraries(test_framesource PRIVATE core Qt6::Test)
