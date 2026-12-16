@@ -1,0 +1,26 @@
+[1mdiff --git a/CMakeLists.txt b/CMakeLists.txt[m
+[1mindex f5176c7..8422db2 100644[m
+[1m--- a/CMakeLists.txt[m
+[1m+++ b/CMakeLists.txt[m
+[36m@@ -26,3 +26,8 @@[m [mtarget_compile_definitions(viewer PRIVATE SAMPLES_DIR="${CMAKE_SOURCE_DIR}/sampl[m
+ add_executable(test_framesource tests/test_framesource.cpp)[m
+ target_link_libraries(test_framesource PRIVATE core Qt6::Test)[m
+ add_test(NAME framesource COMMAND test_framesource)[m
+[32m+[m
+[32m+[m[32m# Generates the simulated scan video: ./build/make_scan samples/scan.avi[m
+[32m+[m[32madd_executable(make_scan tools/make_scan.cpp)[m
+[32m+[m[32mtarget_link_libraries(make_scan PRIVATE ${OpenCV_LIBS})[m
+[32m+[m[32mtarget_include_directories(make_scan PRIVATE ${OpenCV_INCLUDE_DIRS})[m
+[1mdiff --git a/src/main.cpp b/src/main.cpp[m
+[1mindex 4462536..f1bfb30 100644[m
+[1m--- a/src/main.cpp[m
+[1m+++ b/src/main.cpp[m
+[36m@@ -13,7 +13,7 @@[m [mint main(int argc, char *argv[]) {[m
+     qRegisterMetaType<cv::Mat>("cv::Mat");[m
+ [m
+     // SAMPLES_DIR is set in CMakeLists.txt. Pass a path as the first argument to use another video.[m
+[31m-    const QString path = app.arguments().value(1, SAMPLES_DIR "/test.mp4");[m
+[32m+[m[32m    const QString path = app.arguments().value(1, SAMPLES_DIR "/scan.avi");[m
+ [m
+     MainWindow w;[m
+     QThread thread;[m

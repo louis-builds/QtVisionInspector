@@ -12,10 +12,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     video_->setStyleSheet("background:#222;color:#aaa");
     fps_ = new QLabel("FPS: -");
     counts_ = new QLabel("Pass: 0   Fail: 0");
-    thresholdLabel_ = new QLabel("Threshold: 128");
+    thresholdLabel_ = new QLabel("Threshold: 190");
     threshold_ = new QSlider(Qt::Horizontal);
     threshold_->setRange(0, 255);
-    threshold_->setValue(128);
+    threshold_->setValue(190);
 
     connect(threshold_, &QSlider::valueChanged, this, [this](int v) {
         thresholdLabel_->setText(QString("Threshold: %1").arg(v));

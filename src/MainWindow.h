@@ -17,7 +17,7 @@ public slots:
     void setFrame(const QImage &img);
     void setFps(double fps);
     void updateFps();  // call once per displayed frame
-    void setCounts(int pass, int fail);  // totals so far
+    void setCounts(int pass, int fail);  // fruit in the current frame
 
 signals:
     void thresholdChanged(int value);  // 0-255

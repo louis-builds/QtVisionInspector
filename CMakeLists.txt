@@ -26,3 +26,8 @@ target_compile_definitions(viewer PRIVATE SAMPLES_DIR="${CMAKE_SOURCE_DIR}/sampl
 add_executable(test_framesource tests/test_framesource.cpp)
 target_link_libraries(test_framesource PRIVATE core Qt6::Test)
 add_test(NAME framesource COMMAND test_framesource)
+
+# Generates the simulated scan video: ./build/make_scan samples/scan.avi
+add_executable(make_scan tools/make_scan.cpp)
+target_link_libraries(make_scan PRIVATE ${OpenCV_LIBS})
+target_include_directories(make_scan PRIVATE ${OpenCV_INCLUDE_DIRS})
