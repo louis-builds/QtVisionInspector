@@ -2,12 +2,11 @@
 #include <QElapsedTimer>
 #include <QImage>
 #include <QMainWindow>
-#include <opencv2/core.hpp>
 
 class QLabel;
 class QSlider;
 
-// Layout only. The data flow (camera -> inspector -> these slots) is wired by Louis in main.cpp.
+// UI only: no OpenCV and no processing here. Signals and slots are connected in main.cpp.
 class MainWindow : public QMainWindow {
     Q_OBJECT
 public:

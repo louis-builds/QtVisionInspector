@@ -1,0 +1,32 @@
+@startuml architecture
+title QtVisionInspector - System Overview
+
+top to bottom direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultTextAlignment center
+
+rectangle "**Scan Source**\nsimulated today, real scanner later" as source #F5F5F5
+
+rectangle "**Acquisition**\nreads frames in the background" as acquisition #E3EEFB
+
+rectangle "**Inspection**" as inspection #E6F4E1 {
+  rectangle "Find fruit" as find
+  rectangle "Detect browning" as detect
+  rectangle "Pass / Fail" as judge
+  find -right-> detect
+  detect -right-> judge
+}
+
+rectangle "**Operator UI**\nlive view, counts, threshold" as ui #FFF3DC
+
+actor Operator as operator
+
+source --> acquisition : two-wavelength scan
+acquisition --> inspection : frames
+inspection --> ui : marked image + result
+ui --> operator : shows
+operator --> ui : adjusts threshold
+ui --> inspection : new threshold
+
+@enduml

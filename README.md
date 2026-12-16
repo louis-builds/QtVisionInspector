@@ -1,17 +1,52 @@
-# qt-camera-viewer
+# QtVisionInspector
 
-Small Qt 6 Widgets app: a worker thread produces **simulated** camera frames and the UI thread displays them.
-It is a learning project to show the threading and signal/slot pattern I used on a real industrial camera host app. It is not production code and does not contain any employer code.
+A Qt 6 + OpenCV desktop demo that inspects fruit on a conveyor for internal browning, live, and shows the operator which fruit pass and which fail.
 
-- Qt 6 (Widgets, Test), C++17, CMake
-- `FrameSource` runs in a `QThread`; frames reach the UI through a queued signal
-- Qt Test + GitHub Actions (offscreen platform)
+**All scan data is simulated.** A normal camera cannot see inside fruit, so the demo generates scans at two wavelengths (730 nm and 800 nm), inspired by published dual-laser research. The focus is the software around the sensor: acquisition, real-time processing and the operator UI. The results say nothing about accuracy on real fruit.
 
-Core code written by me; Claude Code was used for the build/CI scaffolding and for review and explanation of Qt concepts.
+## Architecture
 
-## Build
+![System overview](docs/architecture.png)
 
-    sudo apt install qt6-base-dev cmake ninja-build
-    cmake -S . -B build -G Ninja && cmake --build build
-    ctest --test-dir build --output-on-failure
+| Layer | Responsibility |
+|---|---|
+| **Acquisition** | Reads frames on a background thread |
+| **Inspection** | Finds each fruit, measures browning, decides pass or fail |
+| **Operator UI** | Shows the live result and lets the operator tune the threshold |
+
+## Design ideas
+
+- **Each layer does one job.** With a real scanner, most of the change would be in acquisition, plus recalibrating the inspection.
+- **The UI does not wait for the data source.** Frames are read on a separate thread and reach the UI through Qt queued signals, so the threads share no state that needs a lock.
+- **Compare two wavelengths instead of using one.** Browning darkens 730 nm much more than 800 nm in the simulated data. The 730/800 ratio cancels brightness differences between fruit, so one threshold works for all of them.
+- **The operator stays in the loop.** A new threshold applies from the next frame.
+
+## How the inspection works
+
+1. Find the fruit in the 800 nm image, which browning barely affects.
+2. Compute the 730/800 ratio. Low values mean browning.
+3. Fail a fruit if browning covers more than 3% of its area.
+
+## Limitations
+
+- Touching fruit are detected as one.
+- Counts are for the current frame, not a running total.
+- Inspection runs on the UI thread. It is fast enough now, but a heavier algorithm should move to a worker thread.
+- Thresholds are tuned for simulated data. Real use needs calibration on fruit that has been cut open and checked.
+
+## Build and run
+
+On Ubuntu 24.04:
+
+    sudo apt install g++ cmake ninja-build qt6-base-dev libopencv-dev libgl1-mesa-dev
+    cmake -S . -B build -G Ninja
+    cmake --build build
+    mkdir -p samples
+    ./build/make_scan samples/scan.avi
     ./build/viewer
+
+`make_scan` generates the simulated scan (about 60 MB). The viewer plays it by default; pass a path to play another file.
+
+## Use of AI
+
+I built this project with Claude Code, which wrote much of the implementation. I set the goals and direction, and made the design decisions with its help.
